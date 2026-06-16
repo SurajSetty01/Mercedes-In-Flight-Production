@@ -1,0 +1,292 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================================================
+   Mercedes In Flight Brand Palette
+
+   SOFT JET BLACK (#1C1C1C): For text, headers, contrast, and depth.
+   WARM IVORY (#F7F4EF): For backgrounds, clean sections, and negative space.
+   DUSTY ROSE PINK (#D8A7B1): For accents, buttons, highlights, and feminine touch.
+   CHAMPAGNE BEIGE (#DCCFC0): For secondary backgrounds, borders, and soft contrast.
+   SOFT TAUPE (#B5A89A): For secondary text, icons, and subtle accents.
+   ========================================================================= */
+@theme {
+  --color-soft-jet-black: #1C1C1C;
+  --color-warm-ivory: #F7F4EF;
+  --color-dusty-rose-pink: #D8A7B1;
+  --color-champagne-beige: #DCCFC0;
+  --color-soft-taupe: #B5A89A;
+
+  --color-ink: #1C1C1C;
+  --color-ivory: #F7F4EF;
+  --color-rose: #D8A7B1;
+  --color-champagne: #DCCFC0;
+  --color-taupe: #B5A89A;
+
+  --font-sans: var(--font-montserrat), "Montserrat", "Inter", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", ui-serif,
+    Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-cormorant), "Cormorant Garamond", ui-serif,
+    Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+  --radius-4xl: 2px;
+}
+
+:root {
+  --background: #F7F4EF;
+  --foreground: #1C1C1C;
+  --card: #F7F4EF;
+  --card-foreground: #1C1C1C;
+  --popover: #F7F4EF;
+  --popover-foreground: #1C1C1C;
+  --primary: #1C1C1C;
+  --primary-foreground: #F7F4EF;
+  --secondary: #DCCFC0;
+  --secondary-foreground: #1C1C1C;
+  --muted: #EDE7DF;
+  --muted-foreground: #82786d;
+  --accent: #D8A7B1;
+  --accent-foreground: #1C1C1C;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgba(28, 28, 28, 0.12);
+  --input: rgba(28, 28, 28, 0.18);
+  --ring: #B5A89A;
+  --chart-1: #1C1C1C;
+  --chart-2: #B5A89A;
+  --chart-3: #DCCFC0;
+  --chart-4: #D8A7B1;
+  --chart-5: #B5A89A;
+  --radius: 2px;
+  --sidebar: #F7F4EF;
+  --sidebar-foreground: #1C1C1C;
+  --sidebar-primary: #1C1C1C;
+  --sidebar-primary-foreground: #F7F4EF;
+  --sidebar-accent: #DCCFC0;
+  --sidebar-accent-foreground: #1C1C1C;
+  --sidebar-border: rgba(28, 28, 28, 0.12);
+  --sidebar-ring: #B5A89A;
+}
+
+.dark {
+  --background: #1C1C1C;
+  --foreground: #F7F4EF;
+  --card: #242222;
+  --card-foreground: #F7F4EF;
+  --popover: #242222;
+  --popover-foreground: #F7F4EF;
+  --primary: #F7F4EF;
+  --primary-foreground: #1C1C1C;
+  --secondary: #3A342F;
+  --secondary-foreground: #F7F4EF;
+  --muted: #2A2724;
+  --muted-foreground: #B5A89A;
+  --accent: #D8A7B1;
+  --accent-foreground: #1C1C1C;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgba(247, 244, 239, 0.13);
+  --input: rgba(247, 244, 239, 0.2);
+  --ring: #DCCFC0;
+  --chart-1: #F7F4EF;
+  --chart-2: #B5A89A;
+  --chart-3: #DCCFC0;
+  --chart-4: #D8A7B1;
+  --chart-5: #F7F4EF;
+  --sidebar: #1C1C1C;
+  --sidebar-foreground: #F7F4EF;
+  --sidebar-primary: #F7F4EF;
+  --sidebar-primary-foreground: #1C1C1C;
+  --sidebar-accent: #3A342F;
+  --sidebar-accent-foreground: #F7F4EF;
+  --sidebar-border: rgba(247, 244, 239, 0.13);
+  --sidebar-ring: #DCCFC0;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    background-color: #F7F4EF;
+    color: #1C1C1C;
+    font-family: var(--font-montserrat), "Montserrat", "Inter", ui-sans-serif,
+      system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #F7F4EF;
+    color: #1C1C1C;
+    font-family: var(--font-montserrat), "Montserrat", "Inter", ui-sans-serif,
+      system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-cormorant), "Cormorant Garamond", ui-serif,
+      Georgia, "Times New Roman", serif;
+    font-weight: 300;
+    letter-spacing: 0;
+  }
+
+  a,
+  button,
+  input,
+  textarea {
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background-color: #D8A7B1;
+    color: #1C1C1C;
+  }
+}
+
+@utility editorial-rule {
+  display: inline-block;
+  width: 2.5rem;
+  height: 1px;
+  background-color: currentColor;
+  vertical-align: middle;
+}
+
+@utility grain {
+  background-image: radial-gradient(
+    rgba(28, 28, 28, 0.04) 1px,
+    transparent 1px
+  );
+  background-size: 3px 3px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ═══ Merged from Landing page/globals.css (Sonnet) — @import omitted; body block omitted to preserve @layer base body rules ═══ */
+
+/* ── Brand Color Tokens ─────────────────────────────────── */
+:root {
+  --color-jet-black: #1c1c1c;
+  --color-warm-ivory: #f7f4ef;
+  --color-dusty-rose: #d8a7b1;
+  --color-champagne-beige: #dccfc0;
+  --color-soft-taupe: #b5a89a;
+
+  /* Font families via next/font CSS variables */
+  --font-heading: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+}
+
+/* ── Base reset / typography defaults (partial merge) ───── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* ── Tailwind v4 custom utilities ───────────────────────── */
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .text-rose {
+    color: var(--color-dusty-rose);
+  }
+  .bg-rose {
+    background-color: var(--color-dusty-rose);
+  }
+  .border-rose {
+    border-color: var(--color-dusty-rose);
+  }
+  .text-taupe {
+    color: var(--color-soft-taupe);
+  }
+  .bg-champagne {
+    background-color: var(--color-champagne-beige);
+  }
+  .tracking-luxury {
+    letter-spacing: 0.28em;
+  }
+}
+
+/* ── Scrollbar (webkit) ──────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-warm-ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-champagne-beige);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dusty-rose);
+}
